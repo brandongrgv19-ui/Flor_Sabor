@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Completo | Flor & Sabor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #F6F0EA; 
+            color: #4B2C15; 
+        }
+
+
+        .navbar {
+            background-color: #4B2C15;
+            color: white;
+            padding: 15px 20px; 
+            display: flex;
+            justify-content: center; 
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            position: sticky; 
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-logo {
+            font-family: 'Times New Roman', serif;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #F7A468; 
+            margin-right: 40px; 
+        }
+
+        .navbar-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 1em;
+            text-transform: uppercase;
+            padding: 5px 0;
+            border-bottom: 2px solid transparent;
+            transition: border-bottom 0.3s, color 0.3s;
+        }
+
+
+        .navbar-links a[href="menu.html"] {
+            color: #F7A468;
+            border-bottom: 2px solid #F7A468;
+        }
+
+        .navbar-links a:hover {
+            color: #F7A468;
+            border-bottom: 2px solid #F7A468;
+        }
+        
+
+        .menu-container {
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .menu-container h1 {
+            font-size: 3.5em;
+            color: #4B2C15;
+            text-align: center;
+            margin-bottom: 5px;
+            font-family: 'Times New Roman', serif;
+        }
+        
+        .menu-container p.subtitle {
+            text-align: center;
+            color: #B8987E;
+            font-style: italic;
+            margin-bottom: 50px;
+            font-size: 1.1em;
+        }
+        
+
+        .menu-category {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #E0D4C5;
+            border-radius: 8px;
+            background-color: #FFFFFF;
+        }
+
+        .menu-category h2 {
+            font-size: 2.2em;
+            color: #F7A468;
+            border-bottom: 3px solid #4B2C15;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+        
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 15px 0;
+            border-bottom: 1px dashed #E0D4C5;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-details {
+            flex-grow: 1;
+            margin-right: 20px;
+        }
+
+        .item-details h3 {
+            font-size: 1.3em;
+            color: #4B2C15;
+            margin: 0 0 5px;
+            font-weight: bold;
+        }
+
+        .item-details p {
+            font-size: 0.95em;
+            color: #666;
+            margin: 0;
+        }
+
+        .item-price {
+            font-size: 1.4em;
+            color: #B8987E;
+            font-weight: bold;
+            flex-shrink: 0; 
+        }
+        
+        #ofertas {
+            background-color: #4B2C15;
+            color: white;
+            padding: 30px;
+            border: 3px solid #F7A468;
+        }
+        
+        #ofertas h2 {
+            color: #F7A468;
+            border-bottom: 3px solid white;
+        }
+        
+        .offer-item {
+             border-bottom: 1px dashed #B8987E;
+        }
+        
+        .offer-item .item-details h3 {
+            color: white;
+        }
+        
+        .offer-item .item-details p {
+            color: #D3C0B2;
+        }
+        
+        .offer-price {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        
+        .offer-price .original {
+            font-size: 1em;
+            color: #B8987E;
+            text-decoration: line-through;
+            margin-bottom: -5px;
+        }
+        
+        .offer-price .discounted {
+            font-size: 1.5em;
+            color: #F7A468;
+            font-weight: bold;
+        }
+
+        .footer {
+            background-color: #4B2C15;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9em;
+            margin-top: 40px;
+        }
+
+        .footer p {
+            margin: 5px 0;
+        }
+        
+        .footer-social a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .menu-container h1 {
+                font-size: 2.5em;
+            }
+            .menu-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .item-price {
+                margin-top: 5px;
+            }
+            .offer-price {
+                align-items: flex-start;
+            }
+            .navbar {
+                 flex-direction: column;
+                 padding: 10px;
+            }
+            .navbar-logo {
+                 margin-right: 0;
+                 margin-bottom: 10px;
+            }
+            .navbar-links a {
+                margin: 0 8px;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-logo">Flor & Sabor</div>
+        <div class="navbar-links">
+            <a href="index.html">Inicio</a>
+            <a href="eventos.html">Eventos</a>
+            <a href="ordenar.html">Ordenar</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="carrito.html">Carrito</a>
+        </div>
+    </nav>
+    
+    <main class="menu-container">
+        
+        <h1>Nuestro Menú Completo</h1>
+        <p class="subtitle">Café, Pastelería, Brunch y Arreglos Florales para deleitar tus sentidos.</p>
+        
+        <section class="menu-category" id="ofertas">
+            <h2>🎉 Promociones y Ofertas Especiales</h2>
+            
+            <div class="menu-item offer-item">
+                <div class="item-details">
+                    <h3>Combo Mañanero (30% OFF)</h3>
+                    <p>Americano Grande + Croissant de Mantequilla + Jugo de Naranja.</p>
+                </div>
+                <div class="offer-price">
+                    <span class="original">$180.00</span>
+                    <span class="discounted">$126.00</span>
+                </div>
+            </div>
+
+            <div class="menu-item offer-item">
+                <div class="item-details">
+                    <h3>Dúo de Flores y Postre</h3>
+                    <p>Media docena de Rosas Rosas + Rebanada de Cheesecake de la casa.</p>
+                </div>
+                <div class="offer-price">
+                    <span class="original">$650.00</span>
+                    <span class="discounted">$455.00</span>
+                </div>
+            </div>
+            
+            <div class="menu-item offer-item">
+                <div class="item-details">
+                    <h3>Frappé Doble</h3>
+                    <p>Dos Frappé Mocha Caramelo al precio de uno y medio.</p>
+                </div>
+                <div class="offer-price">
+                    <span class="original">$180.00</span>
+                    <span class="discounted">$135.00</span>
+                </div>
+            </div>
+            
+        </section>
+
+
+        <section class="menu-category">
+            <h2>☕ Café Caliente</h2>
+            
+            <div class="menu-item">
+                <div class="item-details">
+                    <h3>Espresso Simple</h3>
+                    <p>Elaborado con nuestro grano premium de Chiapas.</p>
+                </div>
+                <span class="item-price">$40.00</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-details">
+                    <h3>Latte Art Vainilla</h3>
+                    <p>Leche vaporizada con un toque de vainilla y arte latte.</p>
+                </div>
+                <span class="item-price">$75.00</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-details">
+                    <h3>Cappuccino Clásico</h3>
+                    <p>Tercio de espresso, tercio de leche, tercio de espuma.</p>
+                </div>
+                <span class="item-price">$70.00</span>
+            </div>
+            
+        </section>
+
+        <section class="menu-category">
+            <h2>🍰 Postres y Pastelería</h2>
+            
+            <div class="menu-item">
+                <div class="item-details">
+                    <h3>Cheesecake de Frutos Rojos</h3>
+                    <p>Rebanada horneada con coulis de fresa y zarzamora.</p>
+                </div>
+                <span class="item-price">$95.00</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-details">
+                    <h3>Tiramisú de la Casa</h3>
+                    <p>El clásico postre italiano con un toque de amaretto.</p>
+                </div>
+                <span class="item-price">$110.00</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-details">
+                    <h3>Croissant Relleno</h3>
+                    <p>Croissant de mantequilla relleno de jamón serrano y queso crema.</p>
+                </div>
+                <span class="item-price">$85.00</span>
+            </div>
+            
+        </section>
+        
+        <section class="menu-category">
+            <h2>🌷 Arreglos Florales (Express)</h2>
+            
+            <div class="menu-item">
+                <div class="item-details">
+                    <h3>Ramo de 6 Rosas Rojas</h3>
+                    <p>Ideal para un detalle rápido y elegante.</p>
+                </div>
+                <span class="item-price">$350.00</span>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-details">
+                    <h3>Florero Mix de Temporada</h3>
+                    <p>Flores frescas en florero pequeño, listas para llevar.</p>
+                </div>
+                <span class="item-price">$480.00</span>
+            </div>
+            
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 Flor & Sabor. Todos los derechos reservados.</p>
+        <p>Dirección: Calle Falsa 123, Colonia Café, Ciudad México | Tel: +55 5859045942</p>
+        <div class="footer-social">
+            <a href="https://facebook.com" target="_blank">Facebook</a> |
+            <a href="https://instagram.com" target="_blank">Instagram</a> |
+            <a href="https://twitter.com" target="_blank">Twitter</a>
+        </div>
+    </footer>
+
+</body>
+</html>
